@@ -1,0 +1,90 @@
+﻿@using Bulky.Models
+@model List<Company>
+<partial name="_Notification" />
+
+
+<div class="card border-0 shadow container mb-5">
+    <div class="row   pb-5">
+        <div class="col-lg-12 card-header bg-secondary">
+            <h2 class="text-center text-light">
+                Company
+            </h2>
+        </div>
+        <div class="col-12 mt-3 text-end">
+            <a asp-controller="Comapny" asp-action="Upsert" class="btn btn-dark">
+                <i class="bi bi-plus-square"></i> Create New Company
+            </a>
+        </div>
+
+    </div>
+    <table id="tblData" class="table table-bordered table-striped w-100">
+        <thead>
+            <tr>
+                @* <th> *@
+                @*     SrNo. *@
+                @* </th> *@
+                <th>
+                    Title
+                </th>
+                @* <th>
+                 Description 
+                 </th>*@
+                <th>
+                    ISBN
+                </th>
+                <th>
+                    Author
+                </th>
+                <th>
+                    ListPrice
+                </th>
+                <th>
+                    Category
+                </th>
+
+                <th>
+                   Options
+                </th>
+               
+
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                @foreach (var item in Model)
+                {
+                <tr>
+                    <td>
+                            @item.Name
+                    </td>
+                    <td>
+                            @item.StreetAddress
+                    </td>
+                    <td>
+                            @item.City
+                    </td>
+                    <td>
+                            @item.State
+                    </td>
+                    <td>
+                            @item.PostalCode
+                    </td>
+                    <td class="text-center">
+                        <a asp-controller="Company" asp-action="Upsert" asp-route-id="@item.Id" class="btn btn-success">
+                            <i class="bi bi-pencil-square"></i> Edit
+                        </a>
+                        <a asp-controller="Company" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                }
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+@section Scripts{
+      @*   <script src="~/js/product.js" asp-append-version="true"></script>
+ *@
+}
